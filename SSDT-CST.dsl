@@ -26,6 +26,10 @@ DefinitionBlock ("", "SSDT", 1, "AMD", "AMD CPU", 0x00000002)
     External (\_PR.P009, ProcessorObj)
     External (\_PR.P00A, ProcessorObj)
     External (\_PR.P00B, ProcessorObj)
+    External (\_PR.P00C, ProcessorObj)
+    External (\_PR.P00D, ProcessorObj)
+    External (\_PR.P00E, ProcessorObj)
+    External (\_PR.P00F, ProcessorObj)
 
     Scope (\_PR)
     {
@@ -67,4 +71,21 @@ DefinitionBlock ("", "SSDT", 1, "AMD", "AMD CPU", 0x00000002)
     Scope (\_PR.P009) { Method (_CST) { Return (\_PR.CSTP) } Name (_CSD, Package () { Package () { 0x06, 0x00, 0x04, 0xFE, 0x02, 0x00 } }) }
     Scope (\_PR.P00A) { Method (_CST) { Return (\_PR.CSTP) } Name (_CSD, Package () { Package () { 0x06, 0x00, 0x05, 0xFE, 0x02, 0x00 } }) }
     Scope (\_PR.P00B) { Method (_CST) { Return (\_PR.CSTP) } Name (_CSD, Package () { Package () { 0x06, 0x00, 0x05, 0xFE, 0x02, 0x00 } }) }
+
+    If (CondRefOf (\_PR.P00C))
+    {
+        Scope (\_PR.P00C) { Method (_CST) { Return (\_PR.CSTP) } Name (_CSD, Package () { Package () { 0x06, 0x00, 0x06, 0xFE, 0x02, 0x00 } }) }
+    }
+    If (CondRefOf (\_PR.P00D))
+    {
+        Scope (\_PR.P00D) { Method (_CST) { Return (\_PR.CSTP) } Name (_CSD, Package () { Package () { 0x06, 0x00, 0x06, 0xFE, 0x02, 0x00 } }) }
+    }
+    If (CondRefOf (\_PR.P00E))
+    {
+        Scope (\_PR.P00E) { Method (_CST) { Return (\_PR.CSTP) } Name (_CSD, Package () { Package () { 0x06, 0x00, 0x07, 0xFE, 0x02, 0x00 } }) }
+    }
+    If (CondRefOf (\_PR.P00F))
+    {
+        Scope (\_PR.P00F) { Method (_CST) { Return (\_PR.CSTP) } Name (_CSD, Package () { Package () { 0x06, 0x00, 0x07, 0xFE, 0x02, 0x00 } }) }
+    }
 }

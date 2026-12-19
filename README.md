@@ -6,7 +6,9 @@ Forked from [bc250-collective/bc250-acpi-fix](https://github.com/bc250-collectiv
 
 ## Problems
 
-The DSDT declares the CPUs as `\_PR.P000` to `\_PR.P00B`.
+The stock six cores use `\_PR.P000` through `\_PR.P00B`.
+Both tables also cover `P00C` through `P00F` when the firmware exposes those threads after an eight-core unlock.
+The tables do not unlock cores.
 
 * **No P-states.** The firmware has no usable `_PSS`, so `acpi-cpufreq` has no frequency table.
 * **No deep C-states.** The firmware "AMD CPU" SSDT puts `_CST` and `_CSD` on `\_PR.C000` to `\_PR.C00B`, which do not exist.
@@ -16,8 +18,8 @@ The DSDT declares the CPUs as `\_PR.P000` to `\_PR.P00B`.
 
 | File | Signature / OEM ID / table ID | Effect |
 |---|---|---|
-| `SSDT-PST.dsl` | `SSDT` / `HACK` / `PSTATES` | Adds `_PCT`, `_PSS` and `_PSD` with 8 P-states (3200 to 800 MHz) to `P000` to `P00B`. |
-| `SSDT-CST.dsl` | `SSDT` / `AMD` / `AMD CPU`, OEM revision 2 | Replaces the broken firmware table with the same `_CST` and `_CSD`, scoped to `P000` to `P00B`. |
+| `SSDT-PST.dsl` | `SSDT` / `HACK` / `PSTATES` | Adds `_PCT`, `_PSS` and `_PSD` with 8 P-states (3200 to 800 MHz) for each available thread. |
+| `SSDT-CST.dsl` | `SSDT` / `AMD` / `AMD CPU`, OEM revision 2 | Replaces the broken firmware table with the same `_CST` and `_CSD`, scoped for each available thread. |
 
 `SSDT-PST` is added as a new table. Its `_PSS` frequencies match the P-state MSRs `0xC0010064` to `0xC001006B` on the board.
 
